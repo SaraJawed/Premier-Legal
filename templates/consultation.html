@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Book Consultation - Premier Legal Services{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Book Your Free Consultation</h1>
+        <p>Schedule a consultation with our experienced attorneys</p>
+    </div>
+</section>
+
+<!-- Consultation Section -->
+<section class="consultation-section">
+    <div class="container">
+        <div class="consultation-wrapper">
+            <!-- Consultation Form -->
+            <div class="consultation-form-section">
+                <h2>Request Your Consultation</h2>
+                <p>Fill out the form below to schedule your free consultation. We'll contact you within 24 hours to confirm your appointment.</p>
+                
+                <form action="{{ url_for('consultation') }}" method="post" class="consultation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="practice_area">Practice Area *</label>
+                            <select id="practice_area" name="practice_area" required>
+                                <option value="">Select a practice area</option>
+                                <option value="personal-injury">Personal Injury</option>
+                                <option value="family-law">Family Law</option>
+                                <option value="corporate-law">Corporate Law</option>
+                                <option value="real-estate">Real Estate</option>
+                                <option value="criminal-defense">Criminal Defense</option>
+                                <option value="estate-planning">Estate Planning</option>
+                                <option value="not-sure">Not Sure / General Consultation</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preferred_date">Preferred Date</label>
+                            <input type="date" id="preferred_date" name="preferred_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="preferred_time">Preferred Time</label>
+                            <select id="preferred_time" name="preferred_time">
+                                <option value="">Select preferred time</option>
+                                <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                                <option value="evening">Evening (5:00 PM - 7:00 PM)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="consultation_type">Consultation Type</label>
+                        <select id="consultation_type" name="consultation_type">
+                            <option value="in-person">In-Person Meeting</option>
+                            <option value="phone">Phone Consultation</option>
+                            <option value="video">Video Conference</option>
+                            <option value="no-preference">No Preference</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Brief Description of Your Legal Matter</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Please provide a brief description of your legal issue or question..."></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="emergency" value="yes">
+                            <span class="checkmark"></span>
+                            This is an urgent matter requiring immediate attention
+                        </label>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="privacy" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by Premier Legal Services.
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Request Consultation</button>
+                </form>
+            </div>
+            
+            <!-- Consultation Information -->
+            <div class="consultation-info-section">
+                <h2>What to Expect</h2>
+                
+                <div class="consultation-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Submit Your Request</h3>
+                            <p>Fill out the consultation form with your contact information and brief description of your legal matter.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>We'll Contact You</h3>
+                            <p>Within 24 hours, our team will contact you to schedule your consultation at a convenient time.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Free Consultation</h3>
+                            <p>Meet with an experienced attorney who will evaluate your case and discuss your legal options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Next Steps</h3>
+                            <p>If we can help, we'll discuss representation and outline the legal strategy for your case.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="consultation-benefits">
+                    <h3>Benefits of Our Consultation</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Completely free and confidential</li>
+                        <li><i class="fas fa-check"></i> No obligation to hire our firm</li>
+                        <li><i class="fas fa-check"></i> Expert evaluation of your case</li>
+                        <li><i class="fas fa-check"></i> Clear explanation of your legal options</li>
+                        <li><i class="fas fa-check"></i> Honest assessment of potential outcomes</li>
+                        <li><i class="fas fa-check"></i> Transparent discussion of fees and costs</li>
+                    </ul>
+                </div>
+                
+                <div class="consultation-cta">
+                    <h3>Ready to Get Started?</h3>
+                    <p>Don't wait to protect your rights. Schedule your free consultation today.</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> <a href="tel:+15551234567">(555) 123-4567</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:info@premierlegal.com">info@premierlegal.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Our Consultation -->
+<section class="consultation-why">
+    <div class="container">
+        <h2>Why Choose Our Legal Consultation?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Experienced Attorneys</h3>
+                <p>Our team has over 20 years of combined experience across multiple practice areas.</p>
+            </div>
+            
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Quick Response</h3>
+                <p>We respond to consultation requests within 24 hours, often much sooner.</p>
+            </div>
+            
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Confidential & Secure</h3>
+                <p>All consultations are completely confidential and protected by attorney-client privilege.</p>
+            </div>
+            
+            <div class="why-item">
+                <div class="why-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>No Upfront Costs</h3>
+                <p>Your initial consultation is completely free with no hidden fees or obligations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

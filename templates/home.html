@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Premier Legal Services{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1>Expert Legal Representation You Can Trust</h1>
+            <p>With over 20 years of combined experience, our team of dedicated attorneys provides exceptional legal services across multiple practice areas. We're committed to achieving the best possible outcomes for our clients.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('consultation') }}" class="btn btn-primary">Book Free Consultation</a>
+                <a href="{{ url_for('practice_areas') }}" class="btn btn-secondary">Our Services</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-placeholder">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Practice Areas Overview -->
+<section class="practice-overview">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Practice Areas</h2>
+            <p>Comprehensive legal services tailored to meet your unique needs</p>
+        </div>
+        
+        <div class="practice-grid">
+            <div class="practice-card">
+                <div class="practice-icon">
+                    <i class="fas fa-user-injured"></i>
+                </div>
+                <h3>Personal Injury</h3>
+                <p>Fighting for fair compensation when you've been injured due to someone else's negligence.</p>
+                <a href="{{ url_for('practice_areas') }}" class="practice-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="practice-card">
+                <div class="practice-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Family Law</h3>
+                <p>Compassionate guidance through divorce, custody, and other family legal matters.</p>
+                <a href="{{ url_for('practice_areas') }}" class="practice-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="practice-card">
+                <div class="practice-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Corporate Law</h3>
+                <p>Expert counsel for businesses of all sizes, from startups to established corporations.</p>
+                <a href="{{ url_for('practice_areas') }}" class="practice-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="practice-card">
+                <div class="practice-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Real Estate</h3>
+                <p>Comprehensive real estate legal services for buyers, sellers, and property investors.</p>
+                <a href="{{ url_for('practice_areas') }}" class="practice-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-choose-us">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose Premier Legal?</h2>
+            <p>We stand out through our commitment to excellence and client success</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Proven Track Record</h3>
+                <p>Over 20 years of successful case outcomes and client satisfaction.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>24/7 Availability</h3>
+                <p>Round-the-clock support when you need us most, especially for emergencies.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Personalized Service</h3>
+                <p>Every client receives individual attention and customized legal strategies.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>No Win, No Fee</h3>
+                <p>Personal injury cases handled on a contingency fee basis - you pay nothing unless we win.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>What Our Clients Say</h2>
+            <p>Real testimonials from satisfied clients</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <p>"{{ testimonial.text }}"</p>
+                </div>
+                <div class="testimonial-author">
+                    <h4>{{ testimonial.name }}</h4>
+                    <span>{{ testimonial.case_type }}</span>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Don't wait to protect your rights. Contact us today for a free consultation.</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Contact Us</a>
+                <a href="{{ url_for('consultation') }}" class="btn btn-secondary">Book Consultation</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

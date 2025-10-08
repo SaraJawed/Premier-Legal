@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Legal Blog - Premier Legal Services{% endblock %}
+
+{% block meta_description %}Stay informed with the latest legal insights, case studies, and legal advice from our experienced attorneys.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Legal Blog</h1>
+        <p>Insights, updates, and expert legal advice from our team</p>
+    </div>
+</section>
+
+<!-- Blog Posts -->
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-grid">
+            {% for post in posts %}
+            <article class="blog-post">
+                <div class="post-header">
+                    <div class="post-category">{{ post.category }}</div>
+                    <h2 class="post-title">
+                        <a href="{{ url_for('blog_post', post_id=post.id) }}">{{ post.title }}</a>
+                    </h2>
+                </div>
+                
+                <div class="post-meta">
+                    <div class="post-author">
+                        <i class="fas fa-user"></i>
+                        <span>{{ post.author }}</span>
+                    </div>
+                    <div class="post-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>{{ post.date }}</span>
+                    </div>
+                </div>
+                
+                <div class="post-excerpt">
+                    <p>{{ post.excerpt }}</p>
+                </div>
+                
+                <div class="post-footer">
+                    <a href="{{ url_for('blog_post', post_id=post.id) }}" class="read-more">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        {% if not posts %}
+        <div class="no-posts">
+            <div class="no-posts-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <h3>No Blog Posts Available</h3>
+            <p>Check back soon for the latest legal insights and updates.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Newsletter Signup -->
+<section class="newsletter-signup">
+    <div class="container">
+        <div class="newsletter-content">
+            <div class="newsletter-text">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for the latest legal insights, case updates, and firm news.</p>
+            </div>
+            <div class="newsletter-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Practice Areas CTA -->
+<section class="practice-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Need Legal Assistance?</h2>
+            <p>Our experienced attorneys are ready to help you with your legal needs.</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('practice_areas') }}" class="btn btn-primary">Our Practice Areas</a>
+                <a href="{{ url_for('consultation') }}" class="btn btn-secondary">Book Consultation</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
